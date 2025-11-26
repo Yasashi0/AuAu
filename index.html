@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alysha Bakery - Sistem Keuangan</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/bakery-icon.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page">
+    <div class="login-box">
+      <img src="img/bakery-icon.png" class="login-icon" alt="Bakery Icon">
+      <h2>🔐 Login Admin</h2>
+
+      <input type="password" id="adminPass" placeholder="Masukkan sandi admin">
+      <button id="loginBtn" class="btn-primary">Masuk</button>
+
+      <p class="hint">Gunakan sandi: <b>admin123</b></p>
+    </div>
+  </div>
+
+  <!-- MAIN WRAPPER -->
+  <div id="app-wrapper" class="hidden">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-left">
+        <img src="img/bakery-icon.png" alt="Bakery Logo" class="logo-small">
+        <h1>Alysha Bakery</h1>
+      </div>
+
+      <div class="header-actions">
+        <button id="darkToggle" class="btn-secondary">🌓</button>
+        <button id="logoutBtn" class="btn-secondary">🚪 Logout</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h2>📋 Menu Utama</h2>
+
+        <nav>
+          <ul>
+            <li><a href="#" class="page-btn active" data-page="home">🏠 Beranda</a></li>
+            <li><a href="#" class="page-btn" data-page="stok">📦 Penghitungan Stok</a></li>
+            <li><a href="#" class="page-btn" data-page="riwayat">💰 Riwayat Keuangan</a></li>
+            <li><a href="#" class="page-btn" data-page="pengaturan">⚙️ Pengaturan Web</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- PAGE BERANDA -->
+      <section id="page-home" class="page-content">
+
+        <div class="home-box">
+          <img src="img/croissant.png" alt="Croissant Icon" class="home-icon">
+          <h2>Selamat Datang di <span>Alysha Bakery!</span></h2>
+          <p>Kelola transaksi, stok, dan laporan keuangan toko Anda dengan mudah 💼</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>📊 Catat Transaksi</h3>
+            <p>Tambah pemasukan dan pengeluaran dengan cepat.</p>
+          </div>
+
+          <div class="card">
+            <h3>🥐 Hitung Stok</h3>
+            <p>Kelola jumlah stok bahan & roti.</p>
+          </div>
+
+          <div class="card">
+            <h3>💵 Laporan Keuangan</h3>
+            <p>Pantau laba rugi harian atau bulanan.</p>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <h3>📊 Grafik Keuangan 30 Hari Terakhir</h3>
+          <canvas id="chartHome" height="160"></canvas>
+        </div>
+
+      </section>
+
+      <!-- PAGE RIWAYAT -->
+      <section id="page-riwayat" class="page-content hidden">
+
+        <div class="section-box">
+          <h2>💰 Riwayat Keuangan</h2>
+
+          <div class="summary-bar">
+            <div class="box income">
+              <h4>Pemasukan</h4>
+              <p id="totalIncome">Rp0</p>
+            </div>
+            <div class="box expense">
+              <h4>Pengeluaran</h4>
+              <p id="totalExpense">Rp0</p>
+            </div>
+            <div class="box profit">
+              <h4>Laba Bersih</h4>
+              <p id="totalProfit">Rp0</p>
+            </div>
+            <div class="box loss">
+              <h4>Kerugian</h4>
+              <p id="totalLoss">Rp0</p>
+            </div>
+          </div>
+
+          <div class="form-box">
+            <label for="t_type">Tipe Transaksi</label>
+            <select id="t_type">
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+            </select>
+
+            <label for="t_nama">Keterangan</label>
+            <input id="t_nama">
+
+            <label for="t_amount">Jumlah (Rp)</label>
+            <input id="t_amount" type="number">
+
+            <label for="t_note">Catatan Keuangan</label>
+            <textarea id="t_note" rows="3"></textarea>
+
+            <button id="btnAddTransaction" class="btn-primary">💾 Simpan Transaksi</button>
+          </div>
+
+          <div class="filter-box">
+            <input id="filterStart" type="date">
+            <input id="filterEnd" type="date">
+
+            <button id="btnFilter" class="btn-primary">🔍 Filter</button>
+            <button id="btnClearFilter" class="btn-secondary">🧹 Reset</button>
+          </div>
+
+          <div class="export-buttons">
+            <button id="btnExportCSV" class="btn-export">📤 Ekspor CSV</button>
+            <button id="btnExportExcel">💾 Export Excel</button>
+            <button id="btnImportData" class="btn-import">📥 Impor Data</button>
+            <button id="btnUndo">↶ Undo</button>
+            <button id="btnResetData" class="btn-danger">♻ Reset Data</button>
+            <input type="file" id="fileInput" hidden>
+          </div>
+
+          <div class="table-box">
+            <h3>📜 Riwayat Transaksi</h3>
+            <table id="txTable">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Keterangan</th>
+                  <th>Tipe</th>
+                  <th>Jumlah</th>
+                  <th>Catatan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="chart-box">
+            <h3>📈 Grafik Laba - Rugi Bulanan</h3>
+            <canvas id="chartLabaRugi" height="160"></canvas>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE STOK -->
+      <section id="page-stok" class="page-content hidden">
+
+        <div class="section-box">
+          <h2>📦 Penghitungan Stok</h2>
+
+          <div class="form-box">
+            <label for="p_nama">Nama Produk</label>
+            <input id="p_nama">
+
+            <label for="p_stok">Jumlah Stok</label>
+            <input id="p_stok" type="number">
+
+            <button id="btnAddProduct" class="btn-primary">➕ Tambah / Perbarui Stok</button>
+          </div>
+
+          <div class="table-box">
+            <h3>📋 Daftar Stok</h3>
+
+            <table id="stokTable">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>Jumlah</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="chart-box">
+            <h3>📦 Grafik Perbandingan Stok Produk</h3>
+            <canvas id="chartStok" height="160"></canvas>
+          </div>
+
+          <div class="chart-box">
+            <h3>📉 Grafik Pemasukan & Pengeluaran</h3>
+            <canvas id="lineChart"></canvas>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE PENGATURAN -->
+      <section id="page-pengaturan" class="page-content hidden">
+        <h2>⚙️ Pengaturan Web</h2>
+
+        <div class="copyright-box">
+          <p>Menampilkan beranda yang berisi selamat datang.</p>
+          <p>Tambah stok di menu Penghitungan Stok.</p>
+          <p>Catat transaksi di Riwayat Keuangan.</p>
+          <p>Dibuat oleh: Kelompok 5 Informatika untuk Masyarakat</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>© 2024 Alysha Bakery. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>
